@@ -1,0 +1,61 @@
+# Gitpod configuration file for legacy Gitpod Classic
+# Note: Modern Gitpod uses Dev Containers (.devcontainer/devcontainer.json)
+# This file is provided for compatibility with older Gitpod Classic environments
+
+image:
+  file: .gitpod.Dockerfile
+
+# Tasks to run on workspace startup
+tasks:
+  - name: Setup Python Environment
+    init: |
+      # Ensure we have python3-venv installed
+      sudo apt-get update && sudo apt-get install -y python3-venv python3-full
+      # Create virtual environment
+      python3 -m venv venv
+      # Upgrade pip in virtual environment
+      ./venv/bin/pip install --upgrade pip
+      # Install dependencies
+      ./venv/bin/pip install -r requirements.txt
+      echo "✅ Python environment setup complete!"
+      echo "✅ Virtual environment created at: $(pwd)/venv"
+      echo "✅ Dependencies installed: selenium, requests"
+    command: |
+      # Verify environment is working
+      echo "🚀 Selenium Test Environment Ready!"
+      echo ""
+      echo "Environment verification:"
+      echo "  Python version: $(./venv/bin/python --version)"
+      echo "  Pip version: $(./venv/bin/pip --version)"
+      echo "  Virtual env location: $(pwd)/venv"
+      echo ""
+      echo "Available test commands:"
+      echo "  cd tests && ../venv/bin/python TestCase1.py  # Simple Form Demo Test"
+      echo "  cd tests && ../venv/bin/python TestCase2.py  # Drag & Drop Slider Test"
+      echo "  cd tests && ../venv/bin/python TestCase3.py  # Form Validation Test"
+      echo ""
+      echo "Or run all tests:"
+      echo "  cd tests && ../venv/bin/python TestCase1.py && ../venv/bin/python TestCase2.py && ../venv/bin/python TestCase3.py"
+      echo ""
+      echo "If you encounter issues, try:"
+      echo "  ls -la venv/  # Check if virtual environment exists"
+      echo "  ./venv/bin/pip list  # Check installed packages"
+
+# VS Code extensions to install
+vscode:
+  extensions:
+    - ms-python.python
+    - ms-python.pylint
+    - ms-python.flake8
+    - ms-toolsai.jupyter
+
+# GitHub prebuilds configuration
+github:
+  prebuilds:
+    master: true
+    branches: true
+    pullRequests: true
+    pullRequestsFromForks: false
+    addCheck: true
+    addComment: false
+    addBadge: true

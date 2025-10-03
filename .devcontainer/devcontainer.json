@@ -1,0 +1,17 @@
+{
+	"name": "Selenium Test Environment",
+	"build": {
+        "context": ".",
+        "dockerfile": "Dockerfile"
+    },
+	"postCreateCommand": "setup-env.sh",
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"ms-python.python",
+				"ms-python.pylint",
+				"ms-python.flake8"
+			]
+		}
+	}
+}
